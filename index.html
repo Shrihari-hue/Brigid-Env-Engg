@@ -34,13 +34,14 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-
 header.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.logo b{font:700 22px Sora,sans-serif;letter-spacing:.06em;display:block;line-height:1.1}
-.logo b sup{font-size:9px;vertical-align:top;margin-left:2px;font-weight:500}
-.logo small{display:block;font-size:11px;letter-spacing:.04em;font-weight:400;opacity:.85;margin-top:1px}
+.logo>span{display:flex;flex-wrap:wrap;column-gap:.32em;font:700 clamp(14px,1.35vw,18px)/1.25 Sora,sans-serif;letter-spacing:.05em}
+.logo b{font:inherit;letter-spacing:inherit;display:inline;white-space:nowrap}
+.logo b sup{font-size:.5em;vertical-align:top;margin-left:1px;font-weight:500}
+.logo small{font:inherit;letter-spacing:inherit;display:inline;opacity:1;white-space:nowrap}
 .mk{width:46px;height:46px;flex:none}.mk-d{display:none}.solid .mk-l{display:none}.solid .mk-d{display:block}
 .tag{display:none;font-size:13px;line-height:1.35;opacity:.9;padding-left:22px;margin-left:6px;border-left:1px solid rgba(255,255,255,.3);max-width:150px}
 .solid .tag{border-color:var(--line)}
-@media(min-width:1100px){.tag{display:block}}
+@media(min-width:1280px){.tag{display:block}}
 .links{display:flex;gap:clamp(20px,2.6vw,40px);align-items:center}
 .links a{text-decoration:none;font-weight:500;font-size:15px;color:inherit;opacity:.92}
 .links a:hover{opacity:1}
@@ -264,7 +265,7 @@ footer p{font-size:15px;max-width:40ch}
  <div class="nav">
   <a class="logo" href="#top" aria-label="Brigid Enviro home">
    <img class="mk mk-l" src="brigid-mark-light.png" alt="" width="46" height="46"><img class="mk mk-d" src="brigid-mark.png" alt="" width="46" height="46">
-   <span><b>BRIGID<sup>®</sup></b><small>ENVIRO ENGINEERING PVT LTD</small></span>
+   <span><b>BRIGID<sup>®</sup> ENVIRO</b><small>ENGINEERING PVT LTD</small></span>
   </a>
   <span class="tag">Smart Engineering, Sustainable Solution.</span>
   <button id="menu" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -382,7 +383,7 @@ footer p{font-size:15px;max-width:40ch}
 <footer class="band">
  <div class="wrap">
   <div>
-   <a class="logo" href="#top"><img src="brigid-mark-light.png" alt="" width="44" height="44"><span><b style="color:#fff">BRIGID</b><small style="color:#8fb3c4">ENVIRO ENGINEERING PVT LTD</small></span></a>
+   <a class="logo" href="#top"><img src="brigid-mark-light.png" alt="" width="44" height="44"><span><b style="color:#fff">BRIGID ENVIRO</b><small style="color:#fff">ENGINEERING PVT LTD</small></span></a>
    <p style="margin-top:18px">End-to-end solutions for packaged drinking water and water treatment — plants, filling, shrink wrapping and blow moulding machinery.</p>
   </div>
   <div><h4>Company</h4><a href="#about">About</a><a href="#products">Products</a><a href="brigid-brochure.pdf" target="_blank" rel="noopener">Brochure</a><a href="#careers">Careers</a><a href="#contact">Contact</a></div>
