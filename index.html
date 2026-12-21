@@ -306,12 +306,12 @@ footer p{font-size:15px;max-width:40ch}
  </div>
 </section>
 
-<section class="inc" aria-label="What's included">
+<section class="inc" id="about" aria-label="About us">
  <div class="blur" aria-hidden="true"></div>
  <div class="fade" aria-hidden="true"></div>
  <div class="pic" role="img" aria-label="A glass Brigid premium drinking water bottle floating in sunlit ocean water"></div>
  <div class="incw">
-  <h2 class="caps">What's<br>included</h2>
+  <h2 class="caps">About<br>us</h2>
   <ol class="items" id="items"></ol>
  </div>
 </section>
@@ -324,24 +324,6 @@ footer p{font-size:15px;max-width:40ch}
    <div class="bar"><span id="prog"></span></div>
    <div class="arr"><button id="prev" aria-label="Previous products"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button id="next" aria-label="Next products"><svg width="18" height="18" viewBox="0 0 18 18"><path d="m7 3 6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button></div>
   </div>
- </div>
-</section>
-
-<section class="band" id="about">
- <div class="wrap two">
-  <div>
-   <span class="kicker">About Brigid Enviro</span>
-   <h2>Water plants that are simple to run and built to last.</h2>
-  </div>
-  <div>
-   <p class="lead">BRIGID ENVIRO ENGINEERING PVT LTD manufactures mineral water plants and water treatment systems that are easy to install, operate and maintain. Every plant is configured around your water source, output and automation level — complete with RO, filtration, UV, ozone dosing, bottling, capping, labelling and packaging.</p>
-   <p class="lead">We use high-grade stainless steel and food-grade components throughout, and design systems in line with BIS (IS 14543 / IS 13428) and WHO drinking-water norms, so your plant delivers safe, great-tasting water in every batch. Need the whole project? We handle machinery, piping, electricals and installation as one turnkey package.</p>
-  </div>
- </div>
- <div class="wrap pillars" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:56px">
-  <article><h3>Mission</h3><p>To build reliable, efficient and affordable machinery for the water and beverage industry, with turnkey solutions that help our clients grow.</p></article>
-  <article><h3>Vision</h3><p>To be a recognised leader in water treatment and packaging machinery, setting benchmarks in quality, service and technology.</p></article>
-  <article><h3>Quality</h3><p>Every unit is built with precision, tested before dispatch, and designed for consistent performance with minimal maintenance.</p></article>
  </div>
 </section>
 
@@ -418,7 +400,7 @@ const m=$('#menu'),l=$('#links');
 m.onclick=()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o)};
 l.onclick=e=>{if(e.target.tagName==='A'){l.classList.remove('open');m.setAttribute('aria-expanded',false)}};
 
-$('#items').innerHTML=[['Plant design & layout','A layout drawn around your site, water source and target output.'],['Water testing','Raw-water analysis to choose the right treatment stages.'],['Manufacturing','Plants and machines built in food-grade SS 304 / 316.'],['Installation & commissioning','Our engineers set up, test and hand over a running plant.'],['Licence guidance','Support with BIS, FSSAI and other approvals for packaged water.'],['Training & AMC','Operator training, spare parts and annual maintenance contracts.']].map(([h,p],i)=>`<li><h3><i>0${i+1}/</i>${h}</h3><p>${p}</p></li>`).join('');
+$('#items').innerHTML=[['Who we are','BRIGID ENVIRO ENGINEERING PVT LTD builds mineral water plants and bottling machinery that are easy to install, operate and maintain.'],['Built around you','Every plant is configured around your water source, output and level of automation.'],['Built to last','Food-grade SS 304 / 316 and components designed to BIS and WHO drinking-water norms.'],['Our mission','Reliable, efficient and affordable machinery, with turnkey solutions that help our clients grow.'],['Our vision','To be a recognised leader in water treatment and packaging machinery.'],['Our quality','Every unit is built with precision and tested before dispatch for consistent, low-maintenance performance.']].map(([h,p],i)=>`<li><h3><i>0${i+1}/</i>${h}</h3><p>${p}</p></li>`).join('');
 
 const B=(x,y,k=1,l='#19b3c4')=>`<g transform="translate(${x-5*k} ${y}) scale(${k})"><path d="M0 0h10v8q8 6 8 16v34q0 6-6 6h-14q-6 0-6-6v-34q0-10 8-16z" fill="url(#pet)" stroke="#5fb9c6" stroke-width="1.5"/><rect y="-6" width="10" height="7" rx="2" fill="#0a4a6e"/><rect x="-8" y="34" width="26" height="12" fill="${l}"/></g>`;
 const V=(x,f,t)=>`<path d="M${x} 96q0-26 34-26t34 26v146q0 12-12 12H${x+12}q-12 0-12-12z" fill="${f}" stroke="#a9bfca"/><rect x="${x}" y="160" width="68" height="5" fill="#0a4a6e" opacity=".25"/><text x="${x+34}" y="205" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" font-weight="600" fill="${t}">`;
