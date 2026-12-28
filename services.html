@@ -19,53 +19,40 @@
 .links a{white-space:nowrap}
 .links .quote svg{flex:none}
 
-/* products mega menu */
-.nav{position:relative}
-.dd-wrap{display:flex;align-items:center}
+/* products dropdown */
+.dd-wrap{position:relative;display:flex;align-items:center}
 .dd-btn{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:0;font:500 15px Inter,sans-serif;color:inherit;opacity:.92;cursor:pointer;white-space:nowrap;min-height:44px}
 .dd-btn svg{flex:none;transition:transform .2s}
 .dd-btn[aria-expanded=true] svg{transform:rotate(180deg)}
 .dd-btn:hover,.dd-btn[aria-expanded=true]{opacity:1}
-.mega{position:absolute;top:calc(100% + 4px);left:0;right:0;display:grid;grid-template-columns:260px minmax(0,1fr);background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 34px 80px -30px rgba(6,26,41,.5),0 0 0 1px rgba(13,34,51,.07);overflow:hidden;z-index:40;text-align:left}
+.dd-btn.on{opacity:1;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
+.mega{position:absolute;top:100%;left:-18px;padding-top:12px;z-index:40;text-align:left}
 .mega[hidden]{display:none}
-.mega a{white-space:normal;opacity:1}
-.mg-side{background:var(--soft);padding:18px 12px;display:flex;flex-direction:column;border-right:1px solid var(--line)}
-.mg-side .k{font-size:12px;font-weight:600;color:var(--mute);padding:4px 14px 10px}
-.mg-side [role=tablist]{display:flex;flex-direction:column;gap:2px}
-.mg-side button{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:12px 14px;min-height:46px;font:500 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
-.mg-side button small{font-size:12px;color:var(--mute);background:#fff;border-radius:999px;padding:1px 8px}
-.mg-side button:hover{background:rgba(255,255,255,.6)}
-.mg-side button[aria-selected=true]{background:#fff;color:var(--deep);font-weight:600;box-shadow:0 1px 0 var(--line)}
-.mg-side button[aria-selected=true]::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:3px;background:linear-gradient(#068c45,#19b3c4)}
-.mg-side button[aria-selected=true] small{background:var(--mist);color:var(--deep)}
-.mg-side .mg-all{margin-top:18px;padding:12px 14px;font-weight:600;font-size:14px;color:var(--deep);text-decoration:none}
-.mg-side .mg-all:hover{text-decoration:underline}
-.mg-panels{padding:24px 28px 28px;min-height:290px}
-.mg-p[hidden]{display:none}
-.mg-p h4{font:700 21px Sora,sans-serif;letter-spacing:-.01em;margin:0 0 4px;color:var(--ink)}
-.mg-p>p{color:var(--mute);font-size:14px;margin:0 0 18px}
-.mg-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.links .mg-item{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:10px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:400;border:1px solid transparent;transition:background .2s,border-color .2s}
-.links .mg-item:hover,.links .mg-item:focus-visible{background:var(--soft);border-color:var(--line)}
-.mg-item img{width:96px;height:76px;object-fit:cover;border-radius:8px;background:var(--mist);display:block}
-.mg-item b{display:block;font:600 15px/1.3 Sora,sans-serif;margin-bottom:3px}
-.mg-item em{display:block;font-style:normal;font-size:13px;color:var(--mute);line-height:1.45}
-.mg-item small{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:600;color:var(--deep);background:var(--mist);padding:2px 8px;border-radius:999px}
-.pc.hl{border-color:var(--aqua);box-shadow:0 0 0 3px rgba(25,179,196,.28)}
+.casc,.sub{list-style:none;margin:0;padding:6px 0;background:#fff;color:var(--ink);border-top:3px solid var(--deep);box-shadow:0 26px 60px -24px rgba(6,26,41,.45),0 0 0 1px rgba(13,34,51,.07)}
+.casc{width:290px}
+.cf{position:relative}
+.cf-b{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid #e6edf0;padding:16px 22px;min-height:52px;text-align:left;font:600 14px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.cf-b .chev{flex:none;color:var(--mute);transition:transform .2s}
+.cf:hover>.cf-b,.cf.open>.cf-b,.cf-b:focus-visible{color:var(--deep);background:var(--soft)}
+.cf:hover>.cf-b .chev,.cf.open>.cf-b .chev{color:var(--deep);transform:translateX(2px)}
+.sub{position:absolute;left:100%;top:-9px;width:300px;display:none;border-left:1px solid #e6edf0}
+.cf:hover>.sub,.cf.open>.sub{display:block}
+.links .sub a{display:block;padding:15px 22px;border-bottom:1px solid #e6edf0;font:600 14px/1.4 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);text-decoration:none;opacity:1;white-space:normal}
+.links .sub li:last-child a{border-bottom:0}
+.links .sub a:hover,.links .sub a:focus-visible{color:var(--aqua);background:var(--soft)}
+.links .cf-all{display:block;padding:14px 22px;font:600 14px Inter,sans-serif;color:var(--deep);text-decoration:none;opacity:1}
+.links .cf-all:hover{text-decoration:underline}
 @media(max-width:1260px){
  .dd-wrap{flex-direction:column;align-items:stretch}
  .dd-btn{justify-content:space-between;width:100%;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.12)}
- .mega{position:static;display:block;background:transparent;color:#fff;box-shadow:none;border-radius:0;overflow:visible}
- .mg-side{display:none}
- .mg-panels{padding:4px 0 8px 12px;min-height:0}
- .mega .mg-p[hidden]{display:block!important}
- .mg-p h4{font:600 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7fe3ee;margin:14px 0 2px}
- .mg-p>p,.mg-item em,.mg-item small{display:none}
- .mg-list{grid-template-columns:minmax(0,1fr);gap:0}
- .links .mg-item{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:8px 0;border:0;border-radius:0;color:#fff}
- .links .mg-item:hover{background:transparent}
- .mg-item img{width:48px;height:38px;border-radius:6px}
- .mg-item b{font:500 14.5px Inter,sans-serif;margin:0}
+ .mega{position:static;padding:0}
+ .casc,.sub{background:transparent;color:#fff;box-shadow:none;border:0;padding:0;width:auto}
+ .cf-b{color:#7fe3ee;font-size:12px;padding:14px 0 6px 12px;min-height:0;border:0;background:none!important;cursor:default}
+ .cf-b .chev{display:none}
+ .sub{position:static;display:block!important}
+ .links .sub a{padding:9px 0 9px 24px;border:0;color:#fff;text-transform:none;letter-spacing:0;font:500 15px Inter,sans-serif}
+ .links .sub a:hover{background:none;color:#7fe3ee}
+ .links .cf-all{padding:12px 0 14px 12px;color:#7fe3ee}
 }
 </style>
 <title>Services — BRIGID ENVIRO ENGINEERING PVT LTD</title>
@@ -390,7 +377,7 @@ footer p{font-size:15px;max-width:40ch}
   <span class="tag">Smart Engineering, Sustainable Solution.</span>
   <button id="menu" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   <nav class="links" id="links">
-   <a href="./">Home</a><a href="./#about">About us</a><div class="dd-wrap"><button type="button" class="dd-btn" id="ddb" aria-expanded="false" aria-controls="mega">Products <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><div class="mega" id="mega" hidden><div class="mg-side"><span class="k">Product families</span><div role="tablist" aria-orientation="vertical" aria-label="Product families"><button type="button" role="tab" id="mt-0" aria-controls="mp-0" aria-selected="true" tabindex="0"><span>Water plants</span><small>2</small></button><button type="button" role="tab" id="mt-1" aria-controls="mp-1" aria-selected="false" tabindex="-1"><span>Filling machines</span><small>4</small></button><button type="button" role="tab" id="mt-2" aria-controls="mp-2" aria-selected="false" tabindex="-1"><span>Jar washing &amp; filling</span><small>1</small></button><button type="button" role="tab" id="mt-3" aria-controls="mp-3" aria-selected="false" tabindex="-1"><span>Shrink wrapping</span><small>1</small></button><button type="button" role="tab" id="mt-4" aria-controls="mp-4" aria-selected="false" tabindex="-1"><span>Blow moulding</span><small>2</small></button></div><a class="mg-all" href="./#products">View all products →</a></div><div class="mg-panels"><div class="mg-p" role="tabpanel" id="mp-0" aria-labelledby="mt-0"><h4>Water plants</h4><p>Purification systems engineered around your water source and output.</p><div class="mg-list"><a class="mg-item" href="mineral-water-plant.html"><img src="p-mineral-plant.jpg" alt="" loading="lazy" width="96" height="76"><span><b>Mineral water plant</b><em>RO, UV and ozonation plants for packaged drinking water, built to BIS norms.</em><small>250 – 60,000 LPH</small></span></a><a class="mg-item" href="turnkey-project.html"><img src="p-turnkey.jpg" alt="" loading="lazy" width="96" height="76"><span><b>Turnkey project</b><em>Machinery, piping, electricals, installation and commissioning in one package.</em><small>End to end</small></span></a></div></div><div class="mg-p" role="tabpanel" id="mp-1" aria-labelledby="mt-1" hidden><h4>Filling machines</h4><p>Rinse, fill and cap lines that keep every bottle accurate and hygienic.</p><div class="mg-list"><a class="mg-item" href="mineral-water-filling-machine.html"><img src="p-mineral-filler.jpg" alt="" loading="lazy" width="96" height="76"><span><b>Mineral water filling machine</b><em>Monoblock rinse-fill-cap for PET bottles of every size.</em><small>Semi / fully automatic</small></span></a><a class="mg-item" href="juice-filling-machine.html"><img src="p-juice-filler.jpg" alt="" loading="lazy" width="96" height="76"><span><b>Juice filling machine</b><em>Hot and cold fill lines built for hygienic juice packaging.</em><small>Hot &amp; cold fill</small></span></a><a class="mg-item" href="carbonated-soft-drink-filling.html"><img src="p-csd-filler.jpg?v=2" alt="" loading="lazy" width="96" height="76"><span><b>Carbonated soft drink filling</b><em>Isobaric fillers that hold carbonation from first bottle to last.</em><small>CSD lines</small></span></a><a class="mg-item" href="liquid-filling-machine.html"><img src="p-liquid-filler.jpg" alt="" loading="lazy" width="96" height="76"><span><b>Liquid filling machine</b><em>Versatile fillers for edible oil, chemicals and sanitisers.</em><small>Multi-product</small></span></a></div></div><div class="mg-p" role="tabpanel" id="mp-2" aria-labelledby="mt-2" hidden><h4>Jar washing &amp; filling</h4><p>Wash, fill and cap 20-litre jars in a single machine.</p><div class="mg-list"><a class="mg-item" href="jar-washing-and-filling-machine.html"><img src="p-jar.jpg" alt="" loading="lazy" width="96" height="76"><span><b>Jar washing &amp; filling machine</b><em>Internal and external jar washing, filling and capping.</em><small>20 L jars</small></span></a></div></div><div class="mg-p" role="tabpanel" id="mp-3" aria-labelledby="mt-3" hidden><h4>Shrink wrapping</h4><p>Bundle and protect packs for storage and transport.</p><div class="mg-list"><a class="mg-item" href="fully-automatic-shrink-wrapping.html"><img src="p-shrink-auto.jpg" alt="" loading="lazy" width="96" height="76"><span><b>Fully automatic shrink wrapping</b><em>Continuous collation and wrapping for high-output lines.</em><small>Inline</small></span></a></div></div><div class="mg-p" role="tabpanel" id="mp-4" aria-labelledby="mt-4" hidden><h4>Blow moulding</h4><p>Make your own PET bottles in-house from preforms.</p><div class="mg-list"><a class="mg-item" href="semi-automatic-pet-blowing.html"><img src="p-pet-semi.jpg" alt="" loading="lazy" width="96" height="76"><span><b>Semi-automatic PET blowing</b><em>Flexible bottle sizes with simple changeover.</em><small>Flexible sizes</small></span></a><a class="mg-item" href="fully-automatic-pet-blowing.html"><img src="p-pet-auto.jpg" alt="" loading="lazy" width="96" height="76"><span><b>Fully automatic PET blowing</b><em>High-speed stretch blow moulding with even wall thickness.</em><small>High output</small></span></a></div></div></div></div></div><a href="services.html" class="on" aria-current="page">Services</a><a href="technology.html">Technology</a><a href="./#careers">Careers</a><a href="./#contact">Contact us</a>
+   <a href="./">Home</a><a href="./#about">About us</a><div class="dd-wrap"><button type="button" class="dd-btn" id="ddb" aria-expanded="false" aria-controls="mega">Products <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><div class="mega" id="mega" hidden><ul class="casc"><li class="cf"><button type="button" class="cf-b" aria-expanded="false" aria-controls="sub-0">Water plants<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><ul class="sub" id="sub-0"><li><a href="mineral-water-plant.html">Mineral water plant</a></li><li><a href="turnkey-project.html">Turnkey project</a></li></ul></li><li class="cf"><button type="button" class="cf-b" aria-expanded="false" aria-controls="sub-1">Filling machines<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><ul class="sub" id="sub-1"><li><a href="mineral-water-filling-machine.html">Mineral water filling machine</a></li><li><a href="juice-filling-machine.html">Juice filling machine</a></li><li><a href="carbonated-soft-drink-filling.html">Carbonated soft drink filling</a></li><li><a href="liquid-filling-machine.html">Liquid filling machine</a></li></ul></li><li class="cf"><button type="button" class="cf-b" aria-expanded="false" aria-controls="sub-2">Jar washing &amp; filling<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><ul class="sub" id="sub-2"><li><a href="jar-washing-and-filling-machine.html">Jar washing &amp; filling machine</a></li></ul></li><li class="cf"><button type="button" class="cf-b" aria-expanded="false" aria-controls="sub-3">Shrink wrapping<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><ul class="sub" id="sub-3"><li><a href="fully-automatic-shrink-wrapping.html">Fully automatic shrink wrapping</a></li></ul></li><li class="cf"><button type="button" class="cf-b" aria-expanded="false" aria-controls="sub-4">Blow moulding<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><ul class="sub" id="sub-4"><li><a href="semi-automatic-pet-blowing.html">Semi-automatic PET blowing</a></li><li><a href="fully-automatic-pet-blowing.html">Fully automatic PET blowing</a></li></ul></li><li class="cf-all-li"><a class="cf-all" href="./#products">View all products</a></li></ul></div></div><a href="services.html" class="on" aria-current="page">Services</a><a href="technology.html">Technology</a><a href="./#careers">Careers</a><a href="./#contact">Contact us</a>
    <a class="quote" href="./#contact">Get a Quote <svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
   </nav>
  </div>
@@ -442,17 +429,20 @@ l.onclick=e=>{if(e.target.tagName==='A'){l.classList.remove('open');m.setAttribu
 {
 const b=document.getElementById('ddb'),mg=document.getElementById('mega'),wrap=b.parentElement,links=document.getElementById('links');
 const desk=()=>matchMedia('(min-width:1261px)').matches;
+const fams=[...mg.querySelectorAll('.cf')];
 let t;
-const open=v=>{mg.hidden=!v;b.setAttribute('aria-expanded',v)};
+const shut=()=>fams.forEach(f=>{f.classList.remove('open');f.querySelector('.cf-b').setAttribute('aria-expanded',false)});
+const open=v=>{mg.hidden=!v;b.setAttribute('aria-expanded',v);if(!v)shut()};
 b.addEventListener('click',e=>{e.stopPropagation();open(desk()?true:mg.hidden)});
 wrap.addEventListener('mouseenter',()=>{if(desk()){clearTimeout(t);open(true)}});
-wrap.addEventListener('mouseleave',()=>{if(desk())t=setTimeout(()=>open(false),200)});
+wrap.addEventListener('mouseleave',()=>{if(desk())t=setTimeout(()=>open(false),220)});
 document.addEventListener('click',e=>{if(!wrap.contains(e.target)&&desk())open(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!mg.hidden){open(false);b.focus()}});
-const tabs=[...mg.querySelectorAll('[role=tab]')];
-const sel=tb=>tabs.forEach(x=>{const on=x===tb;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
-tabs.forEach(x=>{x.addEventListener('mouseenter',()=>{if(desk())sel(x)});x.addEventListener('click',()=>sel(x));x.addEventListener('focus',()=>sel(x))});
-mg.querySelector('[role=tablist]').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();tabs[(i+(e.key==='ArrowDown'?1:-1)+tabs.length)%tabs.length].focus()}});
+fams.forEach(f=>{const fb=f.querySelector('.cf-b');
+ f.addEventListener('mouseenter',()=>{if(desk()){shut()}});
+ fb.addEventListener('click',e=>{e.stopPropagation();if(!desk())return;const was=f.classList.contains('open');shut();if(!was){f.classList.add('open');fb.setAttribute('aria-expanded',true);const a=f.querySelector('.sub a');if(e.detail===0&&a)a.focus()}});
+ f.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&desk()){e.preventDefault();shut();f.classList.add('open');fb.setAttribute('aria-expanded',true);f.querySelector('.sub a').focus()}if(e.key==='ArrowLeft'&&f.classList.contains('open')){e.preventDefault();shut();fb.focus()}});
+});
 mg.addEventListener('click',e=>{if(e.target.closest('a')){open(false);links.classList.remove('open');document.getElementById('menu').setAttribute('aria-expanded',false)}});
 }
 </script>
