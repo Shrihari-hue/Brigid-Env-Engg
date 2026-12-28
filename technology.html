@@ -7,7 +7,7 @@
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 /* multi-page nav */
 .links a.on{opacity:1;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
-@media(max-width:1180px){
+@media(max-width:1260px){
  .links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#071d2c;color:#fff;padding:8px max(5vw,16px) 22px}
  .links.open{display:flex}
  .links a{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.12)}
@@ -15,7 +15,9 @@
  .links .quote{margin-top:16px;justify-content:center;border-bottom:0}
  #menu{display:block}
 }
-@media(max-width:1499px){.tag{display:none!important}}
+@media(max-width:1679px){.tag{display:none!important}}
+.links a{white-space:nowrap}
+.links .quote svg{flex:none}
 </style>
 <title>Technology — BRIGID ENVIRO ENGINEERING PVT LTD</title>
 <meta name="description" content="PLC-controlled systems, energy-efficient purification, CIP cleaning, vision inspection, IoT monitoring and hygienic stainless steel construction.">
@@ -62,7 +64,7 @@ header.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);color:v
 .links a{text-decoration:none;font-weight:500;font-size:15px;color:inherit;opacity:.92}
 .links a:hover{opacity:1}
 .links a.dd::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:8px}
-.links .quote{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;opacity:1}
+.links .quote{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;opacity:1}
 .links .quote:hover{background:rgba(255,255,255,.14)}
 .solid .links .quote:hover{background:var(--mist)}
 #menu{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:inherit}
@@ -339,7 +341,7 @@ footer p{font-size:15px;max-width:40ch}
   <span class="tag">Smart Engineering, Sustainable Solution.</span>
   <button id="menu" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   <nav class="links" id="links">
-   <a href="./#products">Products</a><a href="services.html">Services</a><a href="technology.html" class="on" aria-current="page">Technology</a><a href="./#about">About</a><a href="./#careers">Careers</a><a href="./#contact">Contact</a>
+   <a href="./">Home</a><a href="./#about">About us</a><a href="./#products">Products</a><a href="services.html">Services</a><a href="technology.html" class="on" aria-current="page">Technology</a><a href="./#careers">Careers</a><a href="./#contact">Contact us</a>
    <a class="quote" href="./#contact">Get a Quote <svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
   </nav>
  </div>
