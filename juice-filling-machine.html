@@ -496,6 +496,22 @@ footer p{font-size:15px;max-width:40ch}
 .fn{white-space:nowrap;font-size:14.5px}
 .casc{width:340px}
 .sub b{text-transform:uppercase;letter-spacing:.025em;font-size:14px}
+/* tech + advantages */
+.tech .wrap{display:grid;gap:clamp(22px,3vw,36px)}
+.tech h2,.adv h2{margin:0}
+.ttw{overflow-x:auto;border-radius:16px;box-shadow:0 0 0 1px #dfe7eb;background:#fff}
+.tt{width:100%;border-collapse:collapse;font-size:16px}
+.tt th.g{text-align:left;font:700 13px Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#068C45;background:#f3f8fa;padding:14px 22px;border-top:1px solid #e3ecef}
+.tt tbody:first-child th.g{border-top:0}
+.tt td{padding:14px 22px;border-top:1px solid #edf2f4;vertical-align:top}
+.tt td:first-child{width:34%;font-weight:600;color:var(--deep)}
+.tt td:last-child{color:#33434e}
+@media(max-width:600px){.tt td{display:block;width:auto!important;padding:4px 18px}.tt td:first-child{padding-top:14px}.tt td:last-child{padding-bottom:14px;border-top:0}.tt th.g{padding:12px 18px}}
+.adv{background:var(--soft)}
+.adv ul{list-style:none;margin:clamp(22px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.adv li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:14px;padding:16px 18px;font-weight:500;box-shadow:0 0 0 1px #e3ecef}
+.adv svg{width:36px;height:36px;padding:8px;border-radius:50%;background:#eef8f2;fill:none;stroke:#068c45;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.adv ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -543,6 +559,19 @@ footer p{font-size:15px;max-width:40ch}
  <div class="wrap">
   <div><span class="kicker">Specifications</span><h2>At a glance</h2><p class="note">Detailed technical specifications for your output and container sizes are shared with your quotation.</p></div>
   <dl><dt>Product family</dt><dd>Filling machines</dd><dt>Key feature</dt><dd>Hot &amp; cold fill</dd><dt>Fill type</dt><dd>Hot fill and cold fill</dd><dt>Products</dt><dd>Juices and fruit drinks</dd><dt>Operations</dt><dd>Rinsing, filling and capping</dd><dt>Material</dt><dd>Food-grade stainless steel SS 304 / 316</dd></dl>
+ </div>
+</section>
+<section class="band tech">
+ <div class="wrap">
+  <div><span class="kicker">In detail</span><h2 class="caps">Technical details</h2></div>
+  <div class="ttw"><table class="tt"><tbody><tr><th class="g" colspan="2" scope="colgroup">Specifications</th></tr><tr><td>Products</td><td>Juices, fruit drinks and flavoured beverages</td></tr><tr><td>Filling type</td><td>Hot fill or cold fill</td></tr><tr><td>Containers</td><td>PET and glass bottles</td></tr><tr><td>Operations</td><td>Rinsing, filling and capping</td></tr></tbody><tbody><tr><th class="g" colspan="2" scope="colgroup">Construction</th></tr><tr><td>Material</td><td>SS 304 / SS 316 food grade</td></tr><tr><td>Filling valves</td><td>Valves suited to pulp or clear juice</td></tr><tr><td>Controls</td><td>PLC with touch screen</td></tr></tbody><tbody><tr><th class="g" colspan="2" scope="colgroup">Features</th></tr><tr><td>Temperature control</td><td>For hot-fill applications</td></tr><tr><td>Changeover</td><td>Quick change between bottle sizes</td></tr><tr><td>Line integration</td><td>Connects to pasteuriser and labelling</td></tr></tbody><tbody><tr><th class="g" colspan="2" scope="colgroup">Maintenance</th></tr><tr><td>CIP</td><td>Clean-in-place for product contact parts</td></tr><tr><td>Valves and seals</td><td>Regular inspection and replacement</td></tr><tr><td>Lubrication</td><td>Routine lubrication of moving parts</td></tr></tbody></table></div>
+  <p class="note" style="color:var(--mute);font-size:14px;margin:0">Final specifications depend on your capacity and site, and are confirmed in your quotation.</p>
+ </div>
+</section>
+<section class="band adv">
+ <div class="wrap">
+  <span class="kicker">Why choose it</span><h2 class="caps">Advantages</h2>
+  <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Hygienic filling that protects shelf life</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Hot-fill and cold-fill options</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Consistent fill levels with low spillage</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Suits a range of bottle sizes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Stainless steel for easy cleaning</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Automatic operation saves labour</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Integrates with your existing line</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Installation and after-sales support</span></li></ul>
  </div>
 </section>
 <section class="band">

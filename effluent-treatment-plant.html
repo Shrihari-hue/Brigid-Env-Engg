@@ -496,6 +496,22 @@ footer p{font-size:15px;max-width:40ch}
 .fn{white-space:nowrap;font-size:14.5px}
 .casc{width:340px}
 .sub b{text-transform:uppercase;letter-spacing:.025em;font-size:14px}
+/* tech + advantages */
+.tech .wrap{display:grid;gap:clamp(22px,3vw,36px)}
+.tech h2,.adv h2{margin:0}
+.ttw{overflow-x:auto;border-radius:16px;box-shadow:0 0 0 1px #dfe7eb;background:#fff}
+.tt{width:100%;border-collapse:collapse;font-size:16px}
+.tt th.g{text-align:left;font:700 13px Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#068C45;background:#f3f8fa;padding:14px 22px;border-top:1px solid #e3ecef}
+.tt tbody:first-child th.g{border-top:0}
+.tt td{padding:14px 22px;border-top:1px solid #edf2f4;vertical-align:top}
+.tt td:first-child{width:34%;font-weight:600;color:var(--deep)}
+.tt td:last-child{color:#33434e}
+@media(max-width:600px){.tt td{display:block;width:auto!important;padding:4px 18px}.tt td:first-child{padding-top:14px}.tt td:last-child{padding-bottom:14px;border-top:0}.tt th.g{padding:12px 18px}}
+.adv{background:var(--soft)}
+.adv ul{list-style:none;margin:clamp(22px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.adv li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:14px;padding:16px 18px;font-weight:500;box-shadow:0 0 0 1px #e3ecef}
+.adv svg{width:36px;height:36px;padding:8px;border-radius:50%;background:#eef8f2;fill:none;stroke:#068c45;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.adv ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -543,6 +559,19 @@ footer p{font-size:15px;max-width:40ch}
  <div class="wrap">
   <div><span class="kicker">Specifications</span><h2>At a glance</h2><p class="note">Detailed technical specifications for your site and capacity are shared with your quotation.</p></div>
   <dl><dt>Product family</dt><dd>Water treatment plants</dd><dt>Key feature</dt><dd>10 – 500 KLD</dd><dt>Capacity</dt><dd>10 – 500 KLD, customised</dd><dt>Inlet strength</dt><dd>BOD up to 2,000 mg/L</dd><dt>Biological stage</dt><dd>MBBR or activated sludge</dd><dt>pH control</dt><dd>Automatic dosing, 6.5 – 8.5</dd><dt>Controls</dt><dd>PLC with touch screen HMI</dd><dt>Construction</dt><dd>MS epoxy-lined, FRP or RCC</dd><dt>Design targets at outlet</dt><dd>BOD &lt;30, COD &lt;250, TSS &lt;100 mg/L</dd><dt>Industries</dt><dd>Textile, dairy, food and beverage, pharma, chemical, distilleries, breweries, tanneries</dd></dl>
+ </div>
+</section>
+<section class="band tech">
+ <div class="wrap">
+  <div><span class="kicker">In detail</span><h2 class="caps">Technical details</h2></div>
+  <div class="ttw"><table class="tt"><tbody><tr><th class="g" colspan="2" scope="colgroup">Specifications</th></tr><tr><td>Capacity</td><td>10 – 500 KLD, customised</td></tr><tr><td>Inlet strength</td><td>BOD up to 2,000 mg/L</td></tr><tr><td>Outlet design targets</td><td>BOD &lt;30, COD &lt;250, TSS &lt;100 mg/L</td></tr><tr><td>Industries</td><td>Textile, dairy, food and beverage, pharma, chemical, distilleries, breweries, tanneries</td></tr></tbody><tbody><tr><th class="g" colspan="2" scope="colgroup">Treatment stages</th></tr><tr><td>Screening and equalisation</td><td>Removes solids and balances flow</td></tr><tr><td>Neutralisation</td><td>Automatic pH correction, 6.5 – 8.5</td></tr><tr><td>Coagulation and clarification</td><td>Chemical dosing and settling</td></tr><tr><td>Biological treatment</td><td>MBBR or activated sludge</td></tr><tr><td>Tertiary filtration</td><td>Polishing before discharge or reuse</td></tr></tbody><tbody><tr><th class="g" colspan="2" scope="colgroup">Construction</th></tr><tr><td>Tanks</td><td>MS epoxy-lined, FRP or RCC</td></tr><tr><td>Controls</td><td>PLC with touch screen HMI</td></tr><tr><td>Dosing</td><td>Automatic chemical dosing system</td></tr></tbody><tbody><tr><th class="g" colspan="2" scope="colgroup">Maintenance</th></tr><tr><td>Dosing system</td><td>Checks on chemical levels and pumps</td></tr><tr><td>Sludge handling</td><td>Low sludge volume, periodic removal</td></tr><tr><td>Instruments</td><td>Calibration of pH and flow sensors</td></tr><tr><td>Water testing</td><td>Monitoring of outlet parameters</td></tr></tbody></table></div>
+  <p class="note" style="color:var(--mute);font-size:14px;margin:0">Final specifications depend on your capacity and site, and are confirmed in your quotation.</p>
+ </div>
+</section>
+<section class="band adv">
+ <div class="wrap">
+  <span class="kicker">Why choose it</span><h2 class="caps">Advantages</h2>
+  <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Treatment stages matched to your effluent</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Built to meet State Pollution Control Board norms</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Treated water can be reused on site</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Automatic dosing reduces manual handling</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Low sludge volume to dispose of</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>PLC controls for simple, reliable operation</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Low operating cost and power use</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Operator training and after-sales support</span></li></ul>
  </div>
 </section>
 <section class="band">
