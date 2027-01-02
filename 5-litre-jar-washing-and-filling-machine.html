@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="brigid-mark.png">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* multi-page nav */
+.links a.on{opacity:1;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
+@media(max-width:1400px){
+ .links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#071d2c;color:#fff;padding:8px max(5vw,16px) 22px}
+ .links.open{display:flex}
+ .links a{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+ .links a.on{text-decoration:none;color:#7fe3ee}
+ .links .quote{margin-top:16px;justify-content:center;border-bottom:0}
+ #menu{display:block}
+}
+@media(max-width:1679px){.tag{display:none!important}}
+.links a{white-space:nowrap}
+.links .quote svg{flex:none}
+
+/* products dropdown */
+.dd-wrap{position:relative;display:flex;align-items:center}
+.dd-btn{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:0;font:500 15px Inter,sans-serif;color:inherit;opacity:.92;cursor:pointer;white-space:nowrap;min-height:44px}
+.dd-btn svg{flex:none;transition:transform .2s}
+.dd-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.dd-btn:hover,.dd-btn[aria-expanded=true]{opacity:1}
+.dd-btn.on{opacity:1;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
+.mega{position:absolute;top:100%;left:-26px;padding-top:16px;z-index:40;text-align:left}
+.mega[hidden]{display:none}
+.mega::before{content:"";position:absolute;top:10px;left:58px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px 0 0 0;box-shadow:-1px -1px 0 rgba(13,34,51,.06);z-index:1}
+.casc,.sub{list-style:none;margin:0;padding:10px;background:rgba(255,255,255,.98);color:var(--ink);border-radius:18px;box-shadow:0 40px 80px -32px rgba(4,17,28,.55),0 12px 24px -16px rgba(4,17,28,.25),0 0 0 1px rgba(13,34,51,.06)}
+.casc{position:relative;width:300px;animation:ddIn .2s ease-out}
+.ck,.sh{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px 12px 10px}
+.cf{position:relative}
+.cf-b{position:relative;display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-radius:12px;padding:9px 12px;min-height:54px;text-align:left;font:600 15px Sora,sans-serif;letter-spacing:-.005em;color:var(--ink);cursor:pointer;transition:background .18s}
+.fi{flex:none;width:36px;height:36px;border-radius:10px;background:var(--mist);color:var(--deep);display:grid;place-items:center;transition:background .18s,color .18s}
+.fi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cf-b .fn{flex:1;min-width:0}
+.cf-b em{font-style:normal;font:500 12px Inter,sans-serif;color:var(--mute);background:var(--soft);border-radius:999px;padding:2px 8px}
+.cf-b .chev{flex:none;color:#9fb0ba;transition:transform .2s,color .2s}
+.cf:hover>.cf-b,.cf.open>.cf-b,.cf-b:focus-visible{background:var(--soft);color:var(--deep)}
+.cf:hover>.cf-b::before,.cf.open>.cf-b::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(#068c45,#19b3c4)}
+.cf:hover .fi,.cf.open .fi{background:var(--deep);color:#fff}
+.cf:hover>.cf-b .chev,.cf.open>.cf-b .chev{color:var(--deep);transform:translateX(3px)}
+.cf:hover>.cf-b em,.cf.open>.cf-b em{background:#fff}
+.sub{position:absolute;left:calc(100% + 10px);top:-10px;width:330px;display:none;animation:ddSide .2s ease-out}
+.sub::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:12px}
+.cf:hover>.sub,.cf.open>.sub{display:block}
+.links .sub a{display:grid;grid-template-columns:56px minmax(0,1fr) 16px;gap:14px;align-items:center;padding:9px 12px 9px 9px;border-radius:12px;text-decoration:none;color:var(--ink);opacity:1;white-space:normal;transition:background .18s}
+.sub img{width:56px;height:44px;object-fit:cover;border-radius:8px;display:block;background:var(--mist);box-shadow:0 0 0 1px rgba(13,34,51,.06)}
+.sub b{display:block;font:600 14.5px/1.3 Sora,sans-serif;letter-spacing:-.005em}
+.sub small{display:block;margin-top:3px;font-size:12.5px;color:var(--mute)}
+.sub .go{color:var(--deep);opacity:0;transform:translateX(-4px);transition:opacity .18s,transform .18s}
+.links .sub a:hover,.links .sub a:focus-visible{background:var(--soft)}
+.links .sub a:hover b,.links .sub a:focus-visible b{color:var(--deep)}
+.links .sub a:hover .go,.links .sub a:focus-visible .go{opacity:1;transform:none}
+.cf-all-li{margin-top:6px;padding-top:6px;border-top:1px solid #edf2f4}
+.links .cf-all{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:12px;font:600 14px Inter,sans-serif;color:var(--deep);text-decoration:none;opacity:1;background:linear-gradient(90deg,rgba(6,140,69,.07),rgba(25,179,196,.09))}
+.links .cf-all:hover{background:linear-gradient(90deg,rgba(6,140,69,.13),rgba(25,179,196,.16))}
+.cf-all .go{opacity:1;transform:none;color:var(--deep)}
+@keyframes ddIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes ddSide{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.casc,.sub{animation:none}}
+@media(max-width:1400px){
+ .dd-wrap{flex-direction:column;align-items:stretch}
+ .dd-btn{justify-content:space-between;width:100%;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+ .mega{position:static;padding:0}
+ .mega::before{display:none}
+ .casc,.sub{background:transparent;color:#fff;box-shadow:none;border-radius:0;padding:0;width:auto;animation:none}
+ .ck,.sh,.cf-b em,.cf-b .chev,.sub img,.sub small,.sub .go{display:none}
+ .cf-b{color:#7fe3ee;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:14px 0 6px 12px;min-height:0;background:none!important;cursor:default;gap:10px}
+ .cf-b::before{display:none}
+ .fi{width:24px;height:24px;border-radius:7px;background:rgba(127,227,238,.15)!important;color:#7fe3ee!important}
+ .fi svg{width:14px;height:14px}
+ .sub{position:static;display:block!important}
+ .links .sub a{display:block;padding:9px 0 9px 46px;border:0;border-radius:0;color:#fff;background:none!important}
+ .sub b{font:500 15px Inter,sans-serif}
+ .cf-all-li{border:0;margin:4px 0 8px;padding:0}
+ .links .cf-all{background:none!important;color:#7fe3ee;padding:10px 0 12px 12px;justify-content:flex-start;gap:8px}
+}
+
+/* logo tagline */
+.logo .tgl{flex-basis:100%;display:block;margin-top:3px;font:italic 600 clamp(10.5px,.85vw,12.5px)/1.2 Inter,sans-serif;letter-spacing:.01em;text-transform:none;color:rgba(255,255,255,.82);white-space:nowrap}
+.solid .logo .tgl{color:#0b2551;opacity:.8}
+footer .logo .tgl{color:#b9d9e6}
+.tag{display:none!important}
+/* header fit */
+.links .quote{flex:none}
+.links>a,.dd-wrap{flex:none}
+header .logo>span{max-width:290px}
+@media(min-width:1401px){.nav{max-width:1400px}}
+/* nav caps */
+.links>a:not(.quote),.dd-btn{text-transform:uppercase;letter-spacing:.04em;font-size:13px;font-weight:600}
+@media(min-width:1401px){.links{gap:clamp(12px,1.05vw,30px)!important}}
+@media(max-width:1400px){.links>a:not(.quote),.dd-btn{font-size:15px}}
+
+/* product pages */
+.pdp{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 85% 20%,#0c3a55 0%,#061a29 60%);padding-top:clamp(130px,14vw,170px);padding-bottom:clamp(56px,7vw,96px)}
+.pdp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.pdp .crumb{margin:0 0 26px;flex-wrap:wrap}
+.pdp .fam{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#7fe3ee;margin-bottom:18px}
+.pdp h1{font:300 clamp(34px,4.6vw,60px)/1.06 Inter,sans-serif;letter-spacing:-.025em;margin:0 0 20px}
+.pdp .lead{color:rgba(255,255,255,.85);font-size:clamp(16px,1.3vw,19px);max-width:32em;margin-bottom:26px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.chips2 span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.chips2 span:first-child{background:#fff;color:var(--deep);box-shadow:none}
+.pdp .btns{display:flex;flex-wrap:wrap;gap:12px}
+.pdp .btn{background:#e6edf1;color:#0d2233;min-height:52px;padding:0 26px}
+.pdp .btn:hover{background:#fff}
+.pdp .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.pdp .btn.ghost:hover{background:rgba(255,255,255,.1)}
+.shot{margin:0;border-radius:20px;overflow:hidden;background:#fff;aspect-ratio:5/4;box-shadow:0 40px 90px -40px rgba(0,0,0,.6)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:900px){.pdp .wrap{grid-template-columns:minmax(0,1fr)}.shot{order:-1}}
+.ov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.ov h2{margin-bottom:16px}
+.ov p{color:#33434e;font-size:17px;line-height:1.7}
+.hl-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hl-list li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;background:var(--soft);border-radius:14px;padding:16px 18px;font-weight:500}
+.hl-list svg{width:36px;height:36px;padding:8px;border-radius:50%;background:#fff;fill:none;stroke:#068c45;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:820px){.ov{grid-template-columns:minmax(0,1fr)}}
+.specs2{background:var(--soft)}
+.specs2 .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.specs2 dl{margin:0;display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);border-top:1px solid #cfdde3;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #dfe7eb}
+.specs2 dt,.specs2 dd{margin:0;padding:16px 20px;border-bottom:1px solid #e3ecef}
+.specs2 dt{color:var(--mute);font-size:15px;background:#f8fbfc}
+.specs2 dd{font-weight:500}
+.specs2 .note{margin-top:16px;font-size:14px;color:var(--mute)}
+@media(max-width:820px){.specs2 .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.specs2 dl{grid-template-columns:minmax(0,1fr)}.specs2 dt{border:0;padding-bottom:2px;background:#fff}.specs2 dd{padding-top:0}}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.rel a{display:flex;flex-direction:column;border:1px solid #dfe3e6;border-radius:4px;text-decoration:none;color:inherit;background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
+.rel a:hover{border-color:#b9c3c9;box-shadow:0 18px 40px -28px rgba(13,34,51,.5);transform:translateY(-2px)}
+.rel img{width:100%;aspect-ratio:5/4;object-fit:cover;display:block}
+.rel span{padding:18px 20px 22px;display:block}
+.rel small{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.rel b{font:700 18px/1.3 Sora,sans-serif}
+@media(max-width:820px){.rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rel{grid-template-columns:minmax(0,1fr)}}
+.dd-btn.on{opacity:1;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
+</style>
+<title>5 Litre Jar Washing &amp; Filling Machine — BRIGID ENVIRO ENGINEERING PVT LTD</title>
+<meta name="description" content="5 Litre Jar Washing &amp; Filling Machine: Washing, filling and capping for 5-litre jars. From BRIGID ENVIRO ENGINEERING PVT LTD, Bengaluru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--soft:#f2f8fa;--ink:#0d2233;--mute:#4f6473;--line:#dbe7ec;--deep:#0a4a6e;--aqua:#19b3c4;--mist:#dff3f6;--sun:#ffd86b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.6vw,42px);max-width:20ch}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(56px,7vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:62ch}
+.kicker{color:var(--aqua);font-weight:600;font-size:14px;margin-bottom:14px;display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600;border:0;font:600 15px Inter,sans-serif;cursor:pointer;transition:background .2s}
+.btn:hover{background:#073a57}
+.btn.ghost{background:transparent;color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep)}
+.btn.ghost:hover{background:var(--mist)}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));color:#fff;transition:background .25s,box-shadow .25s,color .25s}
+header.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.logo>span{display:flex;flex-wrap:wrap;column-gap:.32em;font:700 clamp(14px,1.35vw,18px)/1.25 Sora,sans-serif;letter-spacing:.05em}
+.logo b{font:inherit;letter-spacing:inherit;display:inline;white-space:nowrap}
+.logo b sup{font-size:.5em;vertical-align:top;margin-left:1px;font-weight:500}
+.logo small{font:inherit;letter-spacing:inherit;display:inline;opacity:1;white-space:nowrap}
+.logo i.g{font-style:normal;color:#2fbf6a}
+.logo b,.logo small{color:#fff}
+.solid .logo i.g{color:#068c45}
+.solid .logo b,.solid .logo small{color:#0b2551}
+.mk{width:46px;height:46px;flex:none}.mk-d{display:none}.solid .mk-l{display:none}.solid .mk-d{display:block}
+.tag{display:none;font-size:13px;line-height:1.35;opacity:.9;padding-left:22px;margin-left:6px;border-left:1px solid rgba(255,255,255,.3);max-width:150px}
+.solid .tag{border-color:var(--line)}
+@media(min-width:1280px){.tag{display:block}}
+.links{display:flex;gap:clamp(20px,2.6vw,40px);align-items:center}
+.links a{text-decoration:none;font-weight:500;font-size:15px;color:inherit;opacity:.92}
+.links a:hover{opacity:1}
+.links a.dd::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:8px}
+.links .quote{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;opacity:1}
+.links .quote:hover{background:rgba(255,255,255,.14)}
+.solid .links .quote:hover{background:var(--mist)}
+#menu{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:inherit}
+@media(max-width:960px){
+ .links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#071d2c;color:#fff;padding:8px max(5vw,16px) 22px}
+ .links.open{display:flex}
+ .links a{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+ .links a.dd::after{display:none}
+ .links .quote{margin-top:16px;justify-content:center;border-bottom:0}
+ #menu{display:block}
+}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;min-height:max(700px,100svh);display:flex;flex-direction:column;justify-content:center;padding-top:120px;padding-bottom:48px;background:#061a29}
+.hero::before{content:"";position:absolute;top:0;right:0;bottom:0;width:min(68%,1100px);background:url(brigid-hero.jpg) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,41,.7) 0,rgba(6,26,41,0) 24%,rgba(6,26,41,0) 72%,rgba(6,26,41,.55) 100%),linear-gradient(90deg,rgba(6,26,41,.55),rgba(6,26,41,0) 55%)}
+.hero .wrap{width:100%;position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:20px;font-size:13px;letter-spacing:.34em;text-transform:uppercase;font-weight:400;margin-bottom:34px;color:rgba(255,255,255,.92)}
+.eyebrow::after{content:"";width:min(110px,12vw);height:1px;background:rgba(255,255,255,.7)}
+.hero h1{font:300 clamp(40px,6.2vw,84px)/1.05 Inter,sans-serif;letter-spacing:-.025em;margin-bottom:30px;max-width:11em}
+.hero h1 em{font:italic 400 1.04em/1 Newsreader,Georgia,serif;color:#6ec8ee;letter-spacing:-.01em}
+.hero .lead{color:rgba(255,255,255,.85);font-size:clamp(15px,1.3vw,18px);max-width:34em;margin-bottom:38px}
+.hero .btn{background:#e6edf1;color:#0d2233;min-height:54px;padding:0 30px}
+.hero .btn:hover{background:#fff}
+.watch{display:inline-flex;align-items:center;gap:14px;color:#fff;text-decoration:none;font-weight:500;min-height:54px}
+.watch i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
+.watch:hover i{background:rgba(255,255,255,.16)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.feats{list-style:none;margin:clamp(44px,7vh,84px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:20px 0}
+.feats li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:2px clamp(16px,2.6vw,38px);font-size:13px;line-height:1.3;border-right:1px solid rgba(255,255,255,.22);min-width:112px}
+.feats li:first-child{padding-left:0}
+.feats svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){
+ .hero::before{width:100%;opacity:.5;-webkit-mask-image:none;mask-image:none}
+ .hero::after{background:linear-gradient(180deg,rgba(6,26,41,.55),rgba(6,26,41,.35) 50%,rgba(6,26,41,.8))}
+ .eyebrow{letter-spacing:.24em;font-size:11px;margin-bottom:24px}
+ .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 8px}
+ .feats li{border:0;padding:0;min-width:0}
+ .feats li:first-child{padding:0}
+}
+
+/* at a glance */
+.caps{text-transform:uppercase;font-weight:800;letter-spacing:-.01em;font-size:clamp(34px,4.6vw,56px);max-width:none;line-height:1}
+.glance{background:#fff;padding-block:clamp(36px,5vw,72px) clamp(8px,2vw,24px);position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.4vw,36px) clamp(8px,2vw,32px);margin-top:clamp(24px,3vw,44px)}
+.stats div:nth-child(1){grid-area:1/1/2/3}.stats div:nth-child(2){grid-area:2/2/3/4}.stats div:nth-child(3){grid-area:1/3/2/5}.stats div:nth-child(4){grid-area:2/4/3/6}
+.stats b{display:block;font:600 clamp(30px,6vw,80px)/1 Sora,sans-serif;letter-spacing:-.03em;color:var(--ink);margin-bottom:8px;white-space:nowrap}
+.stats span{display:block;color:var(--mute);font-size:clamp(11px,1.1vw,13px);max-width:22ch;line-height:1.4}
+@media(min-width:761px){.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(12px,2vw,32px);margin-bottom:clamp(40px,4.5vw,70px)}.stats div:nth-child(n){grid-area:auto}.stats div:nth-child(even){transform:translateY(clamp(40px,4.5vw,70px))}.stats b{font-size:clamp(34px,4.2vw,64px)}}
+.inc .fade{position:absolute;inset:0 0 auto;height:clamp(140px,22vw,280px);background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.85) 30%,rgba(255,255,255,0));z-index:1;pointer-events:none}
+
+/* what's included */
+.inc{position:relative;overflow:hidden;color:#fff;background:#04323a}
+.blur{position:absolute;inset:-60px;background:url(brigid-bottle.jpg?v=3) center 55%/cover no-repeat;filter:blur(36px) saturate(1.1) brightness(.72);transform:scale(1.1)}
+.pic{position:absolute;top:0;bottom:0;left:50%;width:calc(100% * 0 + 1px);aspect-ratio:auto}
+.pic{width:auto;height:100%;aspect-ratio:939/1675;transform:translateX(-50%);background:url(brigid-bottle.jpg?v=3) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.inc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,30,36,.15),rgba(3,30,36,0) 25%,rgba(3,30,36,.15) 60%,rgba(3,30,36,.5)),linear-gradient(90deg,rgba(3,30,36,.45),rgba(3,30,36,0) 35%,rgba(3,30,36,0) 65%,rgba(3,30,36,.45));pointer-events:none}
+.incw{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(220px,26vw,300px) max(5vw,16px,env(safe-area-inset-right,0px)) clamp(80px,9vw,140px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.inc h2{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+.items{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,300px);row-gap:clamp(48px,6vw,88px)}
+.items li:nth-child(odd){grid-column:1}
+.items li:nth-child(even){grid-column:3;transform:translate(clamp(12px,calc(8vw - 50px),80px),clamp(-90px,-6vw,-40px))}
+.items h3{font-size:clamp(15px,1.5vw,19px);color:#fff;margin-bottom:8px;line-height:1.25;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.items h3 i{display:block;font-style:normal;color:#7fe3ee;font-size:.9em;margin-bottom:4px}
+.items p{font-size:clamp(13px,1.1vw,14px);line-height:1.5;color:rgba(255,255,255,.78);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+@media(max-width:820px){
+ .blur{display:none}
+ .pic{left:0;width:100%;height:100%;aspect-ratio:auto;transform:none;background-position:center 40%;-webkit-mask-image:none;mask-image:none}
+ .incw{padding-top:clamp(200px,52vw,300px)}
+ .items{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(90px,34vw,260px)}
+ .items li:nth-child(n){grid-column:auto}
+ .items li:nth-child(even){transform:translateY(70px)}
+ .items{column-gap:clamp(60px,26vw,220px)}
+ .inc::after{background:linear-gradient(180deg,rgba(3,30,36,.1),rgba(3,30,36,.2) 40%,rgba(3,30,36,.55)),linear-gradient(90deg,rgba(3,30,36,.7),rgba(3,30,36,.15) 45%,rgba(3,30,36,.15) 55%,rgba(3,30,36,.7))}
+}
+@media(max-width:360px){.items{column-gap:40px}}
+
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.two p+p{margin-top:16px}
+.pillars{display:grid;gap:14px}
+.pillars article{padding:24px;border-radius:18px;background:var(--soft)}
+.pillars h3{margin-bottom:8px;color:var(--deep)}
+.pillars p{color:var(--mute);font-size:15px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* process */
+.process{background:var(--soft)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border-radius:20px;overflow:hidden;counter-reset:s}
+.steps li{list-style:none;background:#fff;padding:28px 24px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--mist);color:var(--deep);font:700 15px Sora,sans-serif;margin-bottom:18px}
+.steps li:nth-child(n+5)::before{background:var(--deep);color:#fff}
+.steps h3{margin-bottom:6px}
+.steps p{color:var(--mute);font-size:15px}
+.steps{padding:0;margin:0}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* products */
+.range .caps{margin-bottom:clamp(28px,3.5vw,52px)}
+.track{display:flex;gap:clamp(14px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1*max(5vw,16px,env(safe-area-inset-right,0px)));padding-right:max(5vw,16px);outline:none}
+.track::-webkit-scrollbar{display:none}
+.pc{position:relative;flex:0 0 clamp(270px,27.5vw,400px);scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid #dfe3e6;border-radius:2px;background:#fff;text-decoration:none;color:inherit;transition:border-color .2s,box-shadow .2s}
+.pc:hover{border-color:#b9c3c9;box-shadow:0 18px 40px -28px rgba(13,34,51,.45)}
+.pc .im{position:relative;aspect-ratio:5/4;display:grid;place-items:center;padding:8% 6% 2%}
+.pc .im svg{width:100%;height:auto;transition:transform .35s}
+.pc:hover .im svg{transform:scale(1.03)}
+.pc .im.ph{padding:0;overflow:hidden;margin:0}
+.pc .im.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.pc:hover .im.ph img{transform:scale(1.04)}
+.badge{position:absolute;left:18px;top:18px;background:#111;color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:5px 10px;border-radius:4px}
+.pc .bd{padding:6px clamp(18px,2vw,30px) clamp(22px,2.4vw,34px);display:flex;flex-direction:column;flex:1}
+.dots{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-bottom:14px}
+.dots i{width:14px;height:14px;border-radius:50%;display:block}
+.dots i:first-child{box-shadow:0 0 0 2px #fff,0 0 0 3px #9aa6ad}
+.pc h3{font:700 clamp(20px,1.8vw,26px)/1.2 Sora,sans-serif;letter-spacing:-.01em;margin-bottom:10px}
+.pc p{color:#33434e;font-size:15.5px;line-height:1.6;flex:1}
+.pc .sp{margin-top:18px;font-size:17px;color:var(--ink)}
+.pc .sp b{font-weight:500}
+.pc .sp span{float:right;color:var(--deep);font-weight:600;font-size:14px;opacity:0;transition:opacity .2s}
+.pc:hover .sp span,.pc:focus-visible .sp span{opacity:1}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(24px,3vw,40px)}
+.bar{flex:1;max-width:760px;height:2px;background:#dfe3e6;position:relative}
+.bar span{position:absolute;left:0;top:-1px;height:4px;background:var(--ink);width:25%;transition:left .2s,width .2s}
+.arr{display:flex;gap:10px}
+.arr button{width:52px;height:52px;display:grid;place-items:center;background:#fff;border:1.5px solid var(--ink);border-radius:4px;color:var(--ink);cursor:pointer}
+.arr button:disabled{border-color:#d3d9dd;color:#b6c0c6;cursor:default}
+.arr button:not(:disabled):hover{background:var(--ink);color:#fff}
+@media(max-width:600px){.pc{flex-basis:82%}.arr button{width:46px;height:46px}}
+
+/* specs */
+.specs{background:linear-gradient(135deg,var(--mist),#fff 70%)}
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px)}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mute);font-size:15px;padding-right:16px}
+dd{font-weight:500}
+.feat{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.feat span{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:12px}
+.feat span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+@media(max-width:820px){.spec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:4px}}
+
+/* industries */
+.inds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.inds div{border-radius:20px;padding:28px 24px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;background:var(--soft)}
+.inds div:nth-child(2){background:var(--deep);color:#fff}
+.inds div:nth-child(2) p{color:#b9d9e6}
+.inds p{color:var(--mute);font-size:15px}
+.inds h3{font-size:20px}
+@media(max-width:980px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.inds{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq{background:var(--soft)}
+details{background:#fff;border-radius:16px;margin-bottom:12px;border:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 24px;font:600 17px Sora,sans-serif;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px Inter,sans-serif;color:var(--aqua);flex:none;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details ul,details p{margin:0;padding:0 24px 22px 24px;color:var(--mute);font-size:15px}
+details ul{padding-left:42px}
+details li+li{margin-top:6px}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}
+.info{display:grid;gap:22px;margin-top:36px}
+.info span{display:block;font-size:13px;color:var(--mute)}
+.info b{font:600 18px Sora,sans-serif;color:var(--deep);overflow-wrap:anywhere}
+form{background:var(--soft);border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);border-color:transparent}
+form .btn{grid-column:1/-1;justify-content:center}
+#done{grid-column:1/-1;background:#fff;border-radius:14px;padding:16px 18px;border:1px solid var(--aqua);font-size:15px}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+
+/* careers */
+.careers{background:var(--soft)}
+.cw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hrbox{display:grid;gap:14px}
+.hrbox a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.hrbox a:hover{border-color:var(--deep);transform:translateY(-2px)}
+.hrbox span{grid-column:1;font-size:13px;color:var(--mute)}
+.hrbox b{grid-column:1;font:600 clamp(17px,1.8vw,21px) Sora,sans-serif;color:var(--deep);overflow-wrap:anywhere}
+.hrbox i{grid-column:2;grid-row:1/3;font-style:normal;font-size:20px;color:var(--aqua)}
+@media(max-width:820px){.cw{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{background:#06324b;color:#cfe4ee}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{font:600 15px Sora,sans-serif;color:#fff;margin:0 0 14px}
+footer a{display:block;text-decoration:none;color:#cfe4ee;font-size:15px;padding:4px 0}
+footer a:hover{color:#fff}
+footer p{font-size:15px;max-width:40ch}
+.base{max-width:1240px;margin:48px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#8fb3c4}
+@media(max-width:820px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+.note{font-size:12px;color:var(--mute);margin-top:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.drop{animation:fall 2.6s ease-in infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+
+/* inner pages */
+.ph{position:relative;overflow:hidden;color:#fff;background:#061a29;padding-top:clamp(150px,17vw,220px);padding-bottom:clamp(64px,8vw,112px)}
+.ph::before{content:"";position:absolute;inset:0;background:var(--img) center/cover no-repeat}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,26,41,.96) 0%,rgba(6,26,41,.78) 45%,rgba(6,26,41,.35) 100%),linear-gradient(180deg,rgba(6,26,41,.7) 0,rgba(6,26,41,0) 32%)}
+.ph .wrap{position:relative;z-index:1}
+.ph h1{font:300 clamp(34px,5.2vw,68px)/1.06 Inter,sans-serif;letter-spacing:-.025em;margin:0 0 24px;max-width:13em}
+.ph h1 em{font:italic 400 1.04em/1 Newsreader,Georgia,serif;color:#6ec8ee;letter-spacing:-.01em}
+.ph .lead{color:rgba(255,255,255,.85);font-size:clamp(16px,1.35vw,19px);max-width:36em}
+@media(max-width:700px){.ph::after{background:linear-gradient(180deg,rgba(6,26,41,.82),rgba(6,26,41,.72) 60%,rgba(6,26,41,.9))}}
+.crumb{display:flex;gap:10px;margin-top:34px;font-size:14px;color:rgba(255,255,255,.65)}
+.crumb a{color:#fff;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:clamp(32px,4vw,56px)}
+.sec-head .lead{max-width:38ch}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.sc{position:relative;overflow:hidden;background:#fff;border:1px solid #dfe3e6;border-radius:4px;padding:clamp(26px,2.6vw,40px);display:flex;flex-direction:column;gap:16px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.sc::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#068c45,#19b3c4);transition:width .4s}
+.sc:hover{border-color:#b9c3c9;box-shadow:0 22px 44px -30px rgba(13,34,51,.55);transform:translateY(-3px)}
+.sc:hover::after{width:100%}
+.sc .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.ic{flex:none;width:56px;height:56px;border-radius:14px;background:var(--mist);color:var(--deep);display:grid;place-items:center;transition:background .25s,color .25s}
+.ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sc:hover .ic,.tl li:hover .ic{background:var(--deep);color:#fff}
+.sc .n{font:700 clamp(38px,3.4vw,54px)/1 Sora,sans-serif;color:rgba(10,74,110,.09);letter-spacing:-.03em}
+.sc h3{font:700 clamp(19px,1.7vw,23px)/1.25 Sora,sans-serif;letter-spacing:-.01em}
+.sc p{color:#33434e;font-size:15.5px;line-height:1.65;flex:1}
+.sc .more{align-self:flex-start;color:var(--deep);font-weight:600;font-size:14px;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+@media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.svc{grid-template-columns:minmax(0,1fr)}}
+.techs{background:var(--soft)}
+.tg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
+.tg figure{margin:0;position:sticky;top:110px;border-radius:4px;overflow:hidden;aspect-ratio:4/5;background:#061a29}
+.tg figure img{width:100%;height:100%;object-fit:cover;display:block}
+.tg figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,2vw,28px);color:#fff;font:600 clamp(16px,1.4vw,19px)/1.35 Sora,sans-serif;background:linear-gradient(180deg,transparent,rgba(6,26,41,.9))}
+.tg figcaption span{display:block;font:400 13px Inter,sans-serif;color:rgba(255,255,255,.75);margin-top:6px}
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid #cfdde3}
+.tl li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 22px;padding:clamp(22px,2.4vw,30px) 0;border-bottom:1px solid #cfdde3;align-items:start}
+.tl .ic{grid-row:1/3;background:#fff}
+.tl h3{font:700 clamp(18px,1.6vw,22px)/1.3 Sora,sans-serif;letter-spacing:-.01em;padding-top:4px}
+.tl p{grid-column:2;color:#33434e;font-size:15.5px;line-height:1.6}
+.tl .n{grid-column:3;grid-row:1;font:600 14px Sora,sans-serif;color:var(--aqua);padding-top:8px}
+@media(max-width:860px){.tg{grid-template-columns:minmax(0,1fr)}.tg figure{position:relative;top:0;aspect-ratio:16/10}}
+@media(max-width:480px){.tl li{grid-template-columns:48px minmax(0,1fr);gap:6px 16px}.tl .ic{width:48px;height:48px}.tl .n{display:none}}
+.cta2{background:var(--deep);color:#fff}
+.cta2 .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
+.cta2 h2{color:#fff;max-width:20ch}
+.cta2 p{color:#b9d9e6;margin-top:12px;max-width:44ch}
+.cta2 .btns{display:flex;flex-wrap:wrap;gap:12px}
+.cta2 .btn{background:#fff;color:var(--deep)}
+.cta2 .btn:hover{background:#e6f4f7}
+.cta2 .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.cta2 .btn.ghost:hover{background:rgba(255,255,255,.1)}
+/* nav breakpoint final */
+@media(max-width:1400px){
+ .links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#071d2c;color:#fff;padding:8px max(5vw,16px) 22px}
+ .links.open{display:flex}
+ .links a{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+ .links a.on{text-decoration:none;color:#7fe3ee}
+ .links .quote{margin-top:16px;justify-content:center;border-bottom:0}
+ #menu{display:block}
+}
+/* header fit 2 */
+@media(min-width:1401px){.links .quote{padding:0 18px;gap:6px}.nav{gap:28px}}
+/* footer about */
+.fabout{max-width:1240px;margin:44px auto 0;padding-top:28px;border-top:1px solid rgba(255,255,255,.14)}
+.fabout h4{font:600 13px Sora,sans-serif;color:#fff;margin:0 0 8px;letter-spacing:.02em}
+.fabout p{font-size:13px;line-height:1.7;color:#9fbccb;max-width:none;margin:0}
+.fabout+.base{margin-top:24px}
+/* social */
+.soc{display:flex;gap:10px;margin-top:22px}
+.soc a{display:grid!important;place-items:center;width:42px;height:42px;padding:0!important;border-radius:50%;background:rgba(255,255,255,.08);color:#cfe4ee!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .2s,color .2s,transform .2s}
+.soc a:hover{background:#fff;color:var(--deep)!important;transform:translateY(-2px)}
+.soc svg{width:19px;height:19px}
+/* brochures */
+#bro{width:min(760px,calc(100vw - 32px));max-height:min(86vh,860px);padding:0;border:0;border-radius:22px;background:#fff;color:#0B2551;box-shadow:0 40px 100px -20px rgba(6,30,50,.55);overflow:hidden;display:none;flex-direction:column}
+#bro[open]{display:flex;animation:bin .28s cubic-bezier(.2,.8,.2,1)}
+#bro::backdrop{background:rgba(6,25,40,.55);backdrop-filter:blur(4px)}
+@keyframes bin{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){#bro[open]{animation:none}}
+.bhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:26px 28px 18px;border-bottom:1px solid #e6edf2}
+.bhead p{margin:0 0 4px;font-size:13px;font-weight:600;color:#068C45}
+.bhead h3{margin:0;font:600 clamp(20px,2.4vw,26px)/1.2 Sora,sans-serif;color:#0B2551}
+.bx{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#f0f4f7;color:#0B2551;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.bx:hover{background:#e1e9ef}
+.blist{list-style:none;margin:0;padding:10px 16px;overflow-y:auto;flex:1}
+.blist li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:18px;align-items:center;padding:12px;border-radius:14px;transition:background .2s}
+.blist li:hover{background:#f3f7f9}
+.blist li+li{border-top:1px solid #eef2f5}
+.blist li:hover,.blist li:hover+li{border-top-color:transparent}
+.blist img{width:120px;height:80px;object-fit:cover;object-position:left top;border-radius:8px;box-shadow:0 0 0 1px #e2e9ee,0 6px 14px -8px rgba(11,37,81,.35);background:#eef3f6}
+.blist b{display:block;font:600 16px/1.3 Sora,sans-serif;color:#0B2551}
+.blist span{display:block;font-size:14px;line-height:1.45;color:#4a6274;margin-top:3px}
+.blist small{display:block;font-size:12.5px;color:#7a8f9e;margin-top:5px}
+.bdl{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#0B2551;color:#fff!important;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
+.bdl:hover{background:#068C45;transform:translateY(-1px)}
+.bdl em{font-style:normal}
+.bfoot{margin:0;padding:14px 28px 20px;border-top:1px solid #e6edf2;font-size:14px;color:#4a6274}
+.bfoot a{color:#068C45;font-weight:600}
+@media(max-width:600px){.bhead{padding:20px 18px 14px}.blist{padding:6px 8px}.blist li{grid-template-columns:84px minmax(0,1fr) 44px;gap:12px;padding:10px 8px}.blist img{width:84px;height:58px}.blist span{display:none}.bdl{width:44px;padding:0;justify-content:center}.bdl em{display:none}.bfoot{padding:12px 18px 16px}}
+/* dropdown caps */
+.fn,.cf-all{text-transform:uppercase;letter-spacing:.03em}
+.fn{white-space:nowrap;font-size:14.5px}
+.casc{width:340px}
+.sub b{text-transform:uppercase;letter-spacing:.025em;font-size:14px}
+/* tech + advantages */
+.tech .wrap{display:grid;gap:clamp(22px,3vw,36px)}
+.tech h2,.adv h2{margin:0}
+.ttw{overflow-x:auto;border-radius:16px;box-shadow:0 0 0 1px #dfe7eb;background:#fff}
+.tt{width:100%;border-collapse:collapse;font-size:16px}
+.tt th.g{text-align:left;font:700 13px Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#068C45;background:#f3f8fa;padding:14px 22px;border-top:1px solid #e3ecef}
+.tt tbody:first-child th.g{border-top:0}
+.tt td{padding:14px 22px;border-top:1px solid #edf2f4;vertical-align:top}
+.tt td:first-child{width:34%;font-weight:600;color:var(--deep)}
+.tt td:last-child{color:#33434e}
+@media(max-width:600px){.tt td{display:block;width:auto!important;padding:4px 18px}.tt td:first-child{padding-top:14px}.tt td:last-child{padding-bottom:14px;border-top:0}.tt th.g{padding:12px 18px}}
+.adv{background:var(--soft)}
+.adv ul{list-style:none;margin:clamp(22px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.adv li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:14px;padding:16px 18px;font-weight:500;box-shadow:0 0 0 1px #e3ecef}
+.adv svg{width:36px;height:36px;padding:8px;border-radius:50%;background:#eef8f2;fill:none;stroke:#068c45;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.adv ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f8fa"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#b8cad3"/></linearGradient>
+<linearGradient id="frp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a86b0"/><stop offset=".4" stop-color="#3aa3cb"/><stop offset="1" stop-color="#0a4a6e"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd3df"/><stop offset="1" stop-color="#19b3c4"/></linearGradient>
+<linearGradient id="pet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bfeef3"/><stop offset=".5" stop-color="#f2fcfd"/><stop offset="1" stop-color="#8fdbe4"/></linearGradient>
+</defs></svg>
+<header id="hd">
+ <div class="nav">
+  <a class="logo" href="./" aria-label="BRIGID ENVIRO home">
+   <img class="mk mk-l" src="brigid-mark-light.png" alt="" width="46" height="46"><img class="mk mk-d" src="brigid-mark.png" alt="" width="46" height="46">
+   <span><b><i class="g">BRIGID</i> ENVIRO</b><small>ENGINEERING PVT LTD</small><em class="tgl">Smart Engineering, Sustainable Solution.</em></span>
+  </a>
+  <span class="tag">Smart Engineering, Sustainable Solution.</span>
+  <button id="menu" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <nav class="links" id="links">
+   <a href="./">Home</a><a href="./#about">About Us</a><a href="why-brigid.html">Why BRIGID</a><div class="dd-wrap"><button type="button" class="dd-btn on" id="ddb" aria-expanded="false" aria-controls="mega">Products <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><div class="mega" id="mega" hidden><ul class="casc"><li class="ck">Product families</li><li class="cf"><button type="button" class="cf-b" aria-expanded="false" aria-controls="sub-0"><i class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></i><span class="fn">Water treatment plants</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><ul class="sub" id="sub-0"><li class="sh">Water treatment plants</li><li><a href="mineral-water-plant.html"><img src="p-mineral-plant.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Mineral Water Plant / Packaged Drinking Water Plant</b><small>250 – 60,000 LPH</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="sewage-treatment-plant.html"><img src="p-stp.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Sewage Treatment Plant</b><small>10 KLD – 5 MLD</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="effluent-treatment-plant.html"><img src="p-etp.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Effluent Treatment Plant</b><small>10 – 500 KLD</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="water-atm.html"><img src="p-water-atm.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Water ATM</b><small>24×7 dispensing</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="turnkey-project.html"><img src="p-turnkey.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Turnkey Project</b><small>End to end</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li></ul></li><li class="cf"><button type="button" class="cf-b" aria-expanded="false" aria-controls="sub-1"><i class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 2.5h4V5l2 3v12.5a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-3z"/><path d="M8 12h8"/></svg></i><span class="fn">Filling machines</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><ul class="sub" id="sub-1"><li class="sh">Filling machines</li><li><a href="mineral-water-filling-machine.html"><img src="p-mineral-filler.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Mineral Water Filling Machine</b><small>Semi / fully automatic</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="juice-filling-machine.html"><img src="p-juice-filler.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Juice Filling Machine</b><small>Hot &amp; cold fill</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="carbonated-soft-drink-filling.html"><img src="p-csd-filler.jpg?v=2" alt="" loading="lazy" width="56" height="44"><span><b>Carbonated Soft Drink Filling</b><small>CSD lines</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="liquid-filling-machine.html"><img src="p-liquid-filler.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Liquid Filling Machine</b><small>Multi-product</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="carbonated-soft-drink-plant.html"><img src="p-csd-rfc.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Carbonated Soft Drink Plant</b><small>300 – 24,000 BPH</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="goli-soda-plant.html"><img src="p-goli-photo.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Goli Soda Plant</b><small>600 – 2,400 BPH</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="batch-coding-machine.html"><img src="p-batch-photo.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Batch Coding Machine</b><small>Inkjet coding</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li></ul></li><li class="cf"><button type="button" class="cf-b" aria-expanded="false" aria-controls="sub-2"><i class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 2.5h5v2.5h-5z"/><path d="M7.5 5h9l2 3v11.5a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V8z"/><path d="M5.5 12h13"/></svg></i><span class="fn">Jar washing &amp; filling</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><ul class="sub" id="sub-2"><li class="sh">Jar washing &amp; filling</li><li><a href="jar-washing-and-filling-machine.html"><img src="p-jar.jpg?v=3" alt="" loading="lazy" width="56" height="44"><span><b>Jar Washing &amp; Filling Machine</b><small>20 L jars</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="5-litre-jar-washing-and-filling-machine.html"><img src="p-jar.jpg?v=3" alt="" loading="lazy" width="56" height="44"><span><b>5 Litre Jar Washing &amp; Filling Machine</b><small>5 L jars</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="10-litre-jar-washing-and-filling-machine.html"><img src="p-jar.jpg?v=3" alt="" loading="lazy" width="56" height="44"><span><b>10 Litre Jar Washing &amp; Filling Machine</b><small>10 L jars</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li></ul></li><li class="cf"><button type="button" class="cf-b" aria-expanded="false" aria-controls="sub-3"><i class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></i><span class="fn">Shrink wrapping</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><ul class="sub" id="sub-3"><li class="sh">Shrink wrapping</li><li><a href="semi-automatic-shrink-wrapping.html"><img src="p-shrink-semi.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Semi-Automatic Shrink Wrapping</b><small>Entry level</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="fully-automatic-shrink-wrapping.html"><img src="p-shrink-auto.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Fully Automatic Shrink Wrapping</b><small>Inline</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li></ul></li><li class="cf"><button type="button" class="cf-b" aria-expanded="false" aria-controls="sub-4"><i class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 2.5h4v3l1.5 2v4h-7v-4l1.5-2z"/><path d="M8.5 13.5h7l1 2.5v4a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 7.5 20v-4z"/></svg></i><span class="fn">Blow moulding</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><ul class="sub" id="sub-4"><li class="sh">Blow moulding</li><li><a href="semi-automatic-pet-blowing.html"><img src="p-pet-semi.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Semi-Automatic PET Blowing</b><small>Flexible sizes</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="fully-automatic-pet-blowing.html"><img src="p-pet-auto.jpg" alt="" loading="lazy" width="56" height="44"><span><b>Fully Automatic PET Blowing</b><small>High output</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li></ul></li><li class="cf"><button type="button" class="cf-b" aria-expanded="false" aria-controls="sub-5"><i class="fi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3"/><path d="M7.5 15h9"/></svg></i><span class="fn">Lab equipments</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><ul class="sub" id="sub-5"><li class="sh">Lab equipments</li><li><a href="fssai-lab-equipment.html"><img src="p-lab-photo.jpg" alt="" loading="lazy" width="56" height="44"><span><b>FSSAI Lab Equipment</b><small>FSSAI compliance</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li><li><a href="isi-lab-equipment.html"><img src="p-lab-photo.jpg" alt="" loading="lazy" width="56" height="44"><span><b>ISI Lab Equipment</b><small>BIS / ISI marking</small></span><svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li></ul></li><li class="cf-all-li"><a class="cf-all" href="./#products">View all products <svg class="go" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></li></ul></div></div><a href="services.html">Services</a><a href="technology.html">Technology</a><a href="./#careers">Careers</a><a href="./#contact">Contact Us</a>
+   <a class="quote" href="./#contact">Get a Quote <svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
+  </nav>
+ </div>
+</header>
+<main id="top">
+<section class="band pdp">
+ <div class="wrap">
+  <div>
+   <nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><a href="./#products">Products</a><span>/</span><span>Jar washing &amp; filling</span></nav>
+   <div class="fam">Jar washing &amp; filling</div>
+   <h1>5 Litre Jar Washing &amp; Filling Machine</h1>
+   <p class="lead">A single machine for 5-litre jars that washes them inside and out, fills and caps them.</p>
+   <div class="chips2"><span>5 L jars</span><span>SS 304 / 316</span><span>Installation &amp; support</span></div>
+   <div class="btns"><a class="btn" href="./?r=Jar%20washing%20%26%20filling#contact">Get a Quote <svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></div>
+  </div>
+  <figure class="shot"><img src="p-jar.jpg?v=3" alt="5 Litre Jar Washing &amp; Filling Machine"></figure>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap ov">
+  <div><span class="kicker">Overview</span><h2>5 Litre Jar Washing &amp; Filling Machine</h2><p>A 5-litre jar washing and filling machine cleans jars internally and externally with detergent, hot water, rinse and sanitiser stages, then fills and caps them in the same unit. Suited to packaged drinking water plants supplying 5-litre jars to homes, offices and shops.</p></div>
+  <div><span class="kicker">Key highlights</span><ul class="hl-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Internal and external jar washing</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Filling and capping in the same unit</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Built for 5-litre jars</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Hygienic stainless steel construction</span></li></ul></div>
+ </div>
+</section>
+<section class="band specs2">
+ <div class="wrap">
+  <div><span class="kicker">Specifications</span><h2>At a glance</h2><p class="note">Detailed technical specifications for your requirement are shared with your quotation.</p></div>
+  <dl><dt>Product family</dt><dd>Jar washing &amp; filling</dd><dt>Key feature</dt><dd>5 L jars</dd><dt>Containers</dt><dd>5-litre jars</dd><dt>Operations</dt><dd>Washing, filling and capping</dd><dt>Automation</dt><dd>Semi-automatic or fully automatic</dd><dt>Material</dt><dd>Food-grade stainless steel SS 304 / 316</dd></dl>
+ </div>
+</section>
+<section class="band tech">
+ <div class="wrap">
+  <div><span class="kicker">In detail</span><h2 class="caps">Technical details</h2></div>
+  <div class="ttw"><table class="tt"><tbody><tr><th class="g" colspan="2" scope="colgroup">Technical</th></tr><tr><td>Machine type</td><td>Semi-automatic or fully automatic</td></tr><tr><td>Jar sizes</td><td>5 litre jars</td></tr><tr><td>Washing stages</td><td>3 to 6: detergent, hot water, rinse, sanitiser</td></tr><tr><td>Washing</td><td>Internal and external</td></tr><tr><td>Jars per cycle</td><td>1 to 4, by model</td></tr><tr><td>Output</td><td>100 to 800 jars per hour, by model</td></tr><tr><td>Water use</td><td>About 1 – 2 litres per jar per cycle</td></tr><tr><td>Material</td><td>Food-grade SS 304 / SS 316</td></tr><tr><td>Control system</td><td>PLC with touch screen on automatic models</td></tr><tr><td>Power</td><td>220 V / 380 V, 3-phase, 50/60 Hz</td></tr><tr><td>Pumps</td><td>SS centrifugal / booster pumps</td></tr><tr><td>Air blower</td><td>Optional, dries jars after washing</td></tr></tbody><tbody><tr><th class="g" colspan="2" scope="colgroup">Optional features</th></tr><tr><td>Automatic jar loading</td><td>Feeds jars into the wash section</td></tr><tr><td>Inline conveyor</td><td>Carries jars from washing to filling</td></tr><tr><td>Detergent dosing</td><td>Controls chemical use</td></tr><tr><td>Rinse water reuse</td><td>Recycles rinse water to cut wastage</td></tr></tbody><tbody><tr><th class="g" colspan="2" scope="colgroup">Maintenance</th></tr><tr><td>Nozzles</td><td>Cleaned to keep wash jets clear</td></tr><tr><td>Pumps</td><td>Checked for steady pressure and flow</td></tr><tr><td>Water filters</td><td>Checked to keep wash water clean</td></tr><tr><td>Electricals</td><td>Panel checks to prevent faults</td></tr><tr><td>Tanks</td><td>Detergent and rinse tanks kept hygienic</td></tr></tbody></table></div>
+  <p class="note" style="color:var(--mute);font-size:14px;margin:0">Final specifications depend on your capacity and site, and are confirmed in your quotation.</p>
+ </div>
+</section>
+<section class="band adv">
+ <div class="wrap">
+  <span class="kicker">Why choose it</span><h2 class="caps">Advantages</h2>
+  <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Cleans jars thoroughly inside and out</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Automatic operation saves labour</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Several jars per cycle</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Less water and chemical wasted</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Hygienic multi-stage cleaning</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Easy touch-screen controls</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Durable food-grade stainless steel</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Optional blower dries jars after washing</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Ideal for 5 litre jar water supply</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Long life with low maintenance</span></li></ul>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap">
+  <div class="sec-head"><h2 class="caps">Related products</h2><a class="btn ghost" href="./#products">View all products <svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a></div>
+  <div class="rel"><a href="10-litre-jar-washing-and-filling-machine.html"><img src="p-jar.jpg?v=3" alt="10 Litre Jar Washing &amp; Filling Machine" loading="lazy"><span><small>Jar washing &amp; filling</small><b>10 Litre Jar Washing &amp; Filling Machine</b></span></a><a href="jar-washing-and-filling-machine.html"><img src="p-jar.jpg?v=3" alt="Jar Washing &amp; Filling Machine" loading="lazy"><span><small>Jar washing &amp; filling</small><b>Jar Washing &amp; Filling Machine</b></span></a></div>
+ </div>
+</section>
+<section class="band cta2">
+ <div class="wrap">
+  <div><h2>Interested in the 5 Litre Jar Washing &amp; Filling Machine?</h2><p>Share your requirement, and our engineers will send a detailed proposal.</p></div>
+  <div class="btns"><a class="btn" href="./?r=Jar%20washing%20%26%20filling#contact">Get a Quote <svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a><a class="btn ghost" href="tel:+919008989135">Call +91 90089 89135</a></div>
+ </div>
+</section>
+</main>
+<footer class="band">
+ <div class="wrap">
+  <div>
+   <a class="logo" href="./#top"><img src="brigid-mark-light.png" alt="" width="44" height="44"><span><b><i class="g">BRIGID</i> ENVIRO</b><small>ENGINEERING PVT LTD</small><em class="tgl">Smart Engineering, Sustainable Solution.</em></span></a>
+   <p style="margin-top:18px">End-to-end solutions for packaged drinking water and water treatment — plants, filling, shrink wrapping and blow moulding machinery.</p><div class="soc" aria-label="BRIGID on social media"><a href="#" data-soc="instagram" aria-label="Instagram (link coming soon)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a><a href="#" data-soc="facebook" aria-label="Facebook (link coming soon)" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a><a href="#" data-soc="youtube" aria-label="YouTube (link coming soon)" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="#" data-soc="x" aria-label="X (link coming soon)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></div>
+  </div>
+  <div><h4>Company</h4><a href="./#about">About Us</a><a href="why-brigid.html">Why BRIGID</a><a href="./#products">Products</a><a href="services.html">Services</a><a href="technology.html">Technology</a><a href="#brochures" data-bro>Brochures</a><a href="./#careers">Careers</a><a href="./#contact">Contact Us</a></div>
+  <div><h4>Products</h4><a href="./#products">Water treatment plants</a><a href="./#products">Filling machines</a><a href="./#products">Blow moulding</a><a href="./#products">Packaging</a></div>
+  <div><h4>Contact</h4><a href="./#contact">Request a quote</a><a href="tel:+919008989135">+91 90089 89135</a><a href="mailto:sales@brigidenviro.com">sales@brigidenviro.com</a><a href="mailto:brigidenviro@gmail.com">brigidenviro@gmail.com</a><a href="./#contact">www.brigidenviro.com</a></div>
+ </div>
+ <div class="fabout"><h4>About BRIGID ENVIRO</h4><p>BRIGID Enviro is India's leading mineral water plants manufacturer offering end-to-end solutions for packaged drinking water projects. We design, manufacture and supply high-performance machinery including RO Systems, Ozonator, Soda PET Bottle Filling Machines, Carbonator Systems, Filling Machines (RFC), Sticker Labelling Machines, Jar Washing &amp; Filling Machines, PET Blowing Machines, Shrink Wrapping Machines, Automatic BOPP Labelling Machines, Water ATM Machines, Batch Coding Machines, Desalination RO Plant, PET Moulding Machines and Lab Equipment. We are a one stop solution for complete mineral water treatment plant and bottled packaging turnkey projects, with advanced technology and a commitment to quality.</p></div>
+ <div class="base"><span>© 2026 BRIGID ENVIRO ENGINEERING PVT LTD. All rights reserved.</span><span>Smart Engineering, Sustainable Solution.</span><span>Website by <a href="https://nirvongroups.in/" target="_blank" rel="noopener" style="display:inline;padding:0;font-size:inherit;color:#cfe4ee;text-decoration:underline;text-underline-offset:3px">Nirvon Groups Pvt Ltd</a></span></div>
+</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const hd=$('#hd');const sc=()=>hd.classList.toggle('solid',scrollY>40);sc();addEventListener('scroll',sc,{passive:true});
+const m=$('#menu'),l=$('#links');
+m.onclick=()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o)};
+l.onclick=e=>{if(e.target.tagName==='A'){l.classList.remove('open');m.setAttribute('aria-expanded',false)}};
+}
+</script>
+<script>
+{
+const b=document.getElementById('ddb'),mg=document.getElementById('mega'),wrap=b.parentElement,links=document.getElementById('links');
+const desk=()=>matchMedia('(min-width:1401px)').matches;
+const fams=[...mg.querySelectorAll('.cf')];
+let t;
+const shut=()=>fams.forEach(f=>{f.classList.remove('open');f.querySelector('.cf-b').setAttribute('aria-expanded',false)});
+const open=v=>{mg.hidden=!v;b.setAttribute('aria-expanded',v);if(!v)shut()};
+b.addEventListener('click',e=>{e.stopPropagation();open(desk()?true:mg.hidden)});
+wrap.addEventListener('mouseenter',()=>{if(desk()){clearTimeout(t);open(true)}});
+wrap.addEventListener('mouseleave',()=>{if(desk())t=setTimeout(()=>open(false),220)});
+document.addEventListener('click',e=>{if(!wrap.contains(e.target)&&desk())open(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!mg.hidden){open(false);b.focus()}});
+fams.forEach(f=>{const fb=f.querySelector('.cf-b');
+ f.addEventListener('mouseenter',()=>{if(desk()){shut()}});
+ fb.addEventListener('click',e=>{e.stopPropagation();if(!desk())return;const was=f.classList.contains('open');shut();if(!was){f.classList.add('open');fb.setAttribute('aria-expanded',true);const a=f.querySelector('.sub a');if(e.detail===0&&a)a.focus()}});
+ f.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&desk()){e.preventDefault();shut();f.classList.add('open');fb.setAttribute('aria-expanded',true);f.querySelector('.sub a').focus()}if(e.key==='ArrowLeft'&&f.classList.contains('open')){e.preventDefault();shut();fb.focus()}});
+});
+mg.addEventListener('click',e=>{if(e.target.closest('a')){open(false);links.classList.remove('open');document.getElementById('menu').setAttribute('aria-expanded',false)}});
+}
+</script>
+<script>
+{document.querySelectorAll('.soc a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()))}
+</script>
+<dialog id="bro" aria-labelledby="broT"><div class="bhead"><div><p>Brochures</p><h3 id="broT">Choose a brochure to download</h3></div><button type="button" class="bx" aria-label="Close" data-bclose><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><ul class="blist"><li><img src="brochures/BRIGID-Packaged-Drinking-Water-Plant.jpg" alt="" loading="lazy" width="120" height="80"><div><b>Packaged Drinking Water Plant</b><small>PDF · 1.0 MB</small></div><a class="bdl" href="brochures/BRIGID-Packaged-Drinking-Water-Plant.pdf" download="BRIGID-Packaged-Drinking-Water-Plant.pdf" aria-label="Download Packaged Drinking Water Plant brochure"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Download</em></a></li><li><img src="brochures/BRIGID-Water-Treatment-Plant.jpg" alt="" loading="lazy" width="120" height="80"><div><b>Water Treatment Plant</b><small>PDF · 0.3 MB</small></div><a class="bdl" href="brochures/BRIGID-Water-Treatment-Plant.pdf" download="BRIGID-Water-Treatment-Plant.pdf" aria-label="Download Water Treatment Plant brochure"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Download</em></a></li><li><img src="brochures/BRIGID-Carbonated-Soft-Drink-Plant.jpg" alt="" loading="lazy" width="120" height="80"><div><b>Carbonated Soft Drink (CSD) Plant</b><small>PDF · 4.4 MB</small></div><a class="bdl" href="brochures/BRIGID-Carbonated-Soft-Drink-Plant.pdf" download="BRIGID-Carbonated-Soft-Drink-Plant.pdf" aria-label="Download Carbonated Soft Drink (CSD) Plant brochure"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Download</em></a></li><li><img src="brochures/BRIGID-Goli-Soda-Filling-Machine.jpg" alt="" loading="lazy" width="120" height="80"><div><b>Goli Soda Filling Machine</b><small>PDF · 0.5 MB</small></div><a class="bdl" href="brochures/BRIGID-Goli-Soda-Filling-Machine.pdf" download="BRIGID-Goli-Soda-Filling-Machine.pdf" aria-label="Download Goli Soda Filling Machine brochure"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Download</em></a></li><li><img src="brochures/BRIGID-Demineralization-Plant.jpg" alt="" loading="lazy" width="120" height="80"><div><b>Demineralization (DM) Plant</b><small>PDF · 1.6 MB</small></div><a class="bdl" href="brochures/BRIGID-Demineralization-Plant.pdf" download="BRIGID-Demineralization-Plant.pdf" aria-label="Download Demineralization (DM) Plant brochure"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Download</em></a></li><li><img src="brochures/BRIGID-DEF-Water-Treatment-Plant.jpg" alt="" loading="lazy" width="120" height="80"><div><b>DEF Water Treatment Plant</b><small>PDF · 0.8 MB</small></div><a class="bdl" href="brochures/BRIGID-DEF-Water-Treatment-Plant.pdf" download="BRIGID-DEF-Water-Treatment-Plant.pdf" aria-label="Download DEF Water Treatment Plant brochure"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Download</em></a></li><li><img src="brochures/BRIGID-Sewage-Treatment-Plant.jpg" alt="" loading="lazy" width="120" height="80"><div><b>Sewage Treatment Plant (STP)</b><small>PDF · 0.8 MB</small></div><a class="bdl" href="brochures/BRIGID-Sewage-Treatment-Plant.pdf" download="BRIGID-Sewage-Treatment-Plant.pdf" aria-label="Download Sewage Treatment Plant (STP) brochure"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Download</em></a></li><li><img src="brochures/BRIGID-Effluent-Treatment-Plant.jpg" alt="" loading="lazy" width="120" height="80"><div><b>Effluent Treatment Plant (ETP)</b><small>PDF · 0.6 MB</small></div><a class="bdl" href="brochures/BRIGID-Effluent-Treatment-Plant.pdf" download="BRIGID-Effluent-Treatment-Plant.pdf" aria-label="Download Effluent Treatment Plant (ETP) brochure"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Download</em></a></li><li><img src="brochures/BRIGID-PET-Bottle-Blowing-Machine.jpg" alt="" loading="lazy" width="120" height="80"><div><b>PET Bottle Blowing Machine</b><small>PDF · 0.1 MB</small></div><a class="bdl" href="brochures/BRIGID-PET-Bottle-Blowing-Machine.pdf" download="BRIGID-PET-Bottle-Blowing-Machine.pdf" aria-label="Download PET Bottle Blowing Machine brochure"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Download</em></a></li></ul><p class="bfoot">Need something specific? <a href="./?r=Brochure%20request#contact" data-bclose>Ask our team</a> or call +91 90089 89135.</p></dialog>
+<script>
+{const d=document.getElementById('bro');if(d){const open=e=>{e.preventDefault();try{d.showModal()}catch(_){d.setAttribute('open','')}};document.querySelectorAll('[data-bro]').forEach(a=>a.addEventListener('click',open));d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-bclose]')){if(!e.target.closest('a'))e.preventDefault();d.close()}});if(location.hash==='#brochures')d.showModal()}}
+</script>
+</body>
+</html>
